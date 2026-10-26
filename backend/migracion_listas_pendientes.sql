@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS listas_estudiantes_pendientes (
+  id_pendiente BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  semestre VARCHAR(10) NOT NULL,
+  datos JSON NOT NULL,
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_pendiente),
+  INDEX idx_pendientes_semestre (semestre)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
